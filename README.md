@@ -32,8 +32,9 @@ Instruction {
     program_id: CHECK_PROFIT_PROGRAM_ID,
     accounts: vec![
         AccountMeta::new(payer_pubkey, true), // Payer
+        AccountMeta::new(user, false), // Check Profit Account
         AccountMeta::new(fee_recipient_pubkey, false),
-        AccountMeta::new_readonly(solana_sdk_ids::system_program::ID, false), // Check Profit Account
+        AccountMeta::new_readonly(solana_sdk_ids::system_program::ID, false),
     ],
     data: instruction_data,
 }
@@ -47,6 +48,7 @@ Instruction {
 
 - `accounts` 参数
 	 - `payer_pubkey` 扣除小费账号，账户需要签名状态
+     - `user` 利润检测账号， 支持原生SOL账户或wSOL账户
 	 - `fee_recipient_pubkey`  接受利润小费账号，账户需要可修改状态
 	 - `solana_sdk_ids::system_program::ID`这个是固定的值 `11111111111111111111111111111111`
 	
