@@ -101,12 +101,12 @@ Keypair Path: /Users/Marks/.config/solana/id.json
 Commitment: confirmed
 ```
 
-这里是部署到 solana 主网，如果与您的不一样，可有需要根据需求自行切换到想要的网络。
+这里是部署到 solana 主网，如果与您的不一样，需要根据需求自行切换到想要的网络。
 
 编译
 
 ```shell
-$ cargo build-sbf
+$ make build
 ```
 
 会在项目根目录自动生成一个 `./target/deploy`文件夹，里面包含有编译后的 `.so` 文件 和 当前合约账户的 `json`文件。
@@ -114,15 +114,10 @@ $ cargo build-sbf
 部署
 
 ```shell
-$ solana program deploy ./target/deploy/hello_world.so 
+$ make deploy
 ```
 
-> 这里的文件名 hello_world 是在 Cargo.toml 文件里的 name 字段定义的，可自行修改。
+> 这里的文件名是在 Cargo.toml 文件里的 name 字段定义的，可自行修改。
 
 这将直接部署到solana链上，同时花费一定的sol费用。
 
-> [!IMPORTANT]
->
-> 合约越小越好，当前合约未启用接收小费功能，大小为 `23k` ，花费大概 `0.2 sol`。而如果启用接收小费功能，则变大为 `72K` 大小，这时部署这个合约可能要花费大约 `0.5 sol`，请在部署合约前确保账户余额足够多。
->
-> 而如何采用 `Anchor` 开发的话，则大概需要 `1.2 sol `， 开发者可能需要注意到这一点。
